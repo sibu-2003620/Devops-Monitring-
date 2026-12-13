@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ app_name }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="logo-mark">◈</span> Ops<span>Pulse</span></a>
+  <div class="top-right"><span class="live"><i></i> LIVE MONITORING</span><span id="clock">--:--:--</span></div>
+</header>
+<main>
+  <section class="intro">
+    <div class="eyebrow">DEVOPS • INFRASTRUCTURE OBSERVABILITY</div>
+    <h1>System Monitoring <span>Dashboard</span></h1>
+    <p>Track server health, resource utilization, service availability and threshold alerts from one place.</p>
+  </section>
+  <section class="status-row">
+    <div><span class="muted-label">OVERALL STATUS</span><strong id="overallStatus" class="healthy">Checking…</strong></div>
+    <div><span class="muted-label">LAST UPDATED</span><strong id="lastUpdated">--</strong></div>
+    <div><span class="muted-label">AUTO REFRESH</span><strong>Every 5 seconds</strong></div>
+  </section>
+  <section class="metrics-grid">
+    <article class="metric-card">
+      <div class="card-head"><span>CPU UTILIZATION</span><span class="metric-icon">⌘</span></div>
+      <strong class="metric-value" id="cpuValue">--%</strong><div class="progress"><span id="cpuBar"></span></div>
+      <small>Warning threshold: {{ 80 }}%</small>
+    </article>
+    <article class="metric-card">
+      <div class="card-head"><span>MEMORY UTILIZATION</span><span class="metric-icon">▦</span></div>
+      <strong class="metric-value" id="memoryValue">--%</strong><div class="progress"><span id="memoryBar"></span></div>
+      <small>Warning threshold: {{ 85 }}%</small>
+    </article>
+    <article class="metric-card">
+      <div class="card-head"><span>DISK UTILIZATION</span><span class="metric-icon">▤</span></div>
+      <strong class="metric-value" id="diskValue">--%</strong><div class="progress"><span id="diskBar"></span></div>
+      <small>Warning threshold: {{ 90 }}%</small>
+    </article>
+    <article class="metric-card">
+      <div class="card-head"><span>APPLICATION UPTIME</span><span class="metric-icon">◷</span></div>
+      <strong class="metric-value" id="uptimeValue">--</strong><div class="uptime-note">Since monitor started</div>
+      <small>Process uptime</small>
+    </article>
+  </section>
+  <section class="content-grid">
+    <article class="panel">
+      <div class="panel-title"><div><div class="eyebrow">SYSTEM EVENTS</div><h2>Recent Activity</h2></div><span class="live">● STREAMING</span></div>
+      <div id="events" class="events"><p class="empty">Waiting for events…</p></div>
+    </article>
+    <article class="panel endpoints">
+      <div class="eyebrow">SERVICE HEALTH</div><h2>Monitoring Endpoints</h2>
+      <div class="endpoint"><div><b>Web Dashboard</b><small>GET /</small></div><span class="ok">AVAILABLE</span></div>
+      <div class="endpoint"><div><b>Health Check</b><small>GET /api/health</small></div><span class="ok" id="healthState">CHECKING</span></div>
+      <div class="endpoint"><div><b>Prometheus Metrics</b><small>GET /metrics</small></div><span class="ok">EXPOSED</span></div>
+      <p class="note">Prometheus can scrape <code>app:5000/metrics</code> when using Docker Compose.</p>
+    </article>
+  </section>
+  <footer>OpsPulse · DevOps Monitoring Project · Flask + Prometheus + Grafana</footer>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
